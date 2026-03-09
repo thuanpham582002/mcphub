@@ -14,7 +14,8 @@ services:
     volumes:
       - ./mcp_settings.json:/app/mcp_settings.json
       - ./data:/app/data
-      - ./downloads:/root/Downloads
+      - ./.claude:/root/.claude
+      - /Users/noroom113/company/vnet/ai-platform/ai-platform:/app/ai-platform
     ports:
       - "${MCPHUB_PORT:-3000}:3000"
     restart: unless-stopped

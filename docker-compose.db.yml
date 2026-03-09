@@ -1,9 +1,7 @@
-version: "3.8"
-
 services:
   # PostgreSQL database for MCPHub configuration
   postgres:
-    image: pgvector/pgvector:pg17-alpine
+    image: pgvector/pgvector:pg17-trixie
     container_name: mcphub-postgres
     environment:
       POSTGRES_DB: mcphub
@@ -23,7 +21,8 @@ services:
 
   # MCPHub application
   mcphub:
-    image: samanhappy/mcphub:latest
+    build: .
+    image: mcphub:local
     container_name: mcphub
     environment:
       # Database connection (setting DB_URL automatically enables database mode)
@@ -42,6 +41,9 @@ services:
       # Optional: Proxy settings
       # HTTP_PROXY: http://proxy:8080
       # HTTPS_PROXY: http://proxy:8080
+    volumes:
+      - ./mcp_settings.json:/app/mcp_settings.json
+      - ./data:/app/data
     ports:
       - "${MCPHUB_PORT:-3000}:3000"
     depends_on:

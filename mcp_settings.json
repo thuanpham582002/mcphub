@@ -8,20 +8,23 @@
       ],
       "env": {
         "AMAP_MAPS_API_KEY": "your-api-key"
-      }
+      },
+      "enabled": false
     },
     "playwright": {
       "command": "npx",
       "args": [
         "@playwright/mcp@latest",
         "--headless"
-      ]
+      ],
+      "enabled": false
     },
     "fetch": {
       "command": "uvx",
       "args": [
         "mcp-server-fetch"
-      ]
+      ],
+      "enabled": false
     },
     "slack": {
       "command": "npx",
@@ -32,17 +35,46 @@
       "env": {
         "SLACK_BOT_TOKEN": "your-bot-token",
         "SLACK_TEAM_ID": "your-team-id"
-      }
+      },
+      "enabled": false
+    },
+    "yt-dlp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@kevinwatt/yt-dlp-mcp"
+      ],
+      "env": {
+        "YTDLP_DOWNLOADS_DIR": "/root/.claude"
+      },
+      "enabled": false
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/root/.claude",
+        "/app/ai-platform"
+      ]
     }
   },
   "users": [
     {
       "username": "admin",
-      "password": "$2b$10$Vt7krIvjNgyN67LXqly0uOcTpN0LI55cYRbcKC71pUDAP0nJ7RPa.",
+      "password": "$2b$10$XK77QDmK5Pe9PG1Ds7ydbeYJtMrEOs7Efxa.xc.wJ8BWWrt9t/ySC",
       "isAdmin": true
     }
   ],
   "systemConfig": {
+    "install": {
+      "baseUrl": "https://barographic-glandularly-soon.ngrok-free.dev"
+    },
+    "routing": {
+      "enableGlobalRoute": true,
+      "enableBearerAuth": true,
+      "skipAuth": false
+    },
     "oauthServer": {
       "enabled": true,
       "accessTokenLifetime": 3600,
@@ -64,5 +96,797 @@
       }
     }
   },
-  "bearerKeys": []
+  "bearerKeys": [
+    {
+      "id": "claude-connector",
+      "name": "Claude Connector",
+      "token": "3d37ce31a9fde0db12b86cb33374aa7a4ada342de515caed864d00ba287a391b",
+      "enabled": true,
+      "accessType": "full"
+    }
+  ],
+  "oauthClients": [
+    {
+      "clientId": "8c1587c41e07da99b8a004171602f880",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "eff4f0dd392e4cb20c4cac9d2140baf8",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "a0dee3fd963af7f15e1ce758933c892a",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "d874dff4c63170fdbe690ae261629010",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "2481f3269b115ae5b5f8863e924f5ff7",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "86b8db8c464d44d80a96e4c847eba798",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "8c8a8cb505b25d3d120153f614e88857",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "14945ce14c77fe9b887b2a126c897549",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "3d299d78ba9f4c17e2a82ad619866dd5",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "6dcf51a81ed024c8209d32364ef66d74",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "21fdb202e403b0be49ef094476a17b39",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "1fe931a897e56789172bf41fef21e57c",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "f6d057a222b8cbe28dcd2049d070d03a",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "5f0ffcd92acfbbf6b17da66dccec4b62",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "2bb9d44220da98f67bb9edaf4dfaadb9",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "2f1abedb38bf6261457298a4fd667f11",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "48a68e10413dcafbf4b4ba515f503a72",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "f9460f93954a59dd98b0259cd8e9ead6",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "8593e682133e5c0562ec2ef383db0204",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "9bc1f3b835ae060deaf57d11680c3a31",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "b88ff151441561e7ad202ad9cd835cda",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "d8ff2503fbef7239fe16fc73c9f6f917",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "6e89dfed07456bec1015a8f759aac4e0",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "210b3c0032fb7fd826790b4cd1934d09",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "a18075fdd1bf0ef3a26709c58bbf7f42",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "1522b22f0e1b7ef58b9aac3a8f569aa0",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "88a85e948434c975e3eebb1c2553f6e3",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "43e109236a978db0f5bd4fe38fd72f31",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "c826d9a7546b7eb832d5d4bb12498a96",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    },
+    {
+      "clientId": "d484d82a1942437723734b19b11a61e7",
+      "name": "Claude",
+      "redirectUris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "owner": "dynamic-registration",
+      "metadata": {
+        "application_type": "web",
+        "token_endpoint_auth_method": "none",
+        "response_types": [
+          "code"
+        ]
+      }
+    }
+  ],
+  "oauthTokens": [
+    {
+      "accessToken": "b3c21f9f3e57c5e6cc1aa6b9ac861edcb408ad7ac8cfba4545100498b8f51495",
+      "accessTokenExpiresAt": "2026-03-01T09:48:31.339Z",
+      "refreshToken": "ee7cf2af14233673e8ce44de0f26e984662c1c7ff50acc26ea15354291ab4532",
+      "refreshTokenExpiresAt": "2026-03-15T08:48:31.339Z",
+      "scope": "read write",
+      "clientId": "2bb9d44220da98f67bb9edaf4dfaadb9",
+      "username": "admin"
+    },
+    {
+      "accessToken": "e07e40d502a8d8c63ffd531e66f18b6e6049f47851dd61f69fa1eeb86fae3497",
+      "accessTokenExpiresAt": "2026-03-01T14:05:32.388Z",
+      "refreshToken": "e51fad2a8fca965f8fbe252c3ca0709de5c3ef9b9569af581c6ad1158f69d2f0",
+      "refreshTokenExpiresAt": "2026-03-15T13:05:32.388Z",
+      "scope": "read write",
+      "clientId": "48a68e10413dcafbf4b4ba515f503a72",
+      "username": "admin"
+    },
+    {
+      "accessToken": "f7b96c20183fe176b509ccc36913af7caa58c2fb9a6c44e54cb854a5d16dfef4",
+      "accessTokenExpiresAt": "2026-03-01T14:05:32.616Z",
+      "refreshToken": "675d6e9062b32450fbecc0e78b5c1199e6fc5669b8e5b504cb44f1c83cfb91bf",
+      "refreshTokenExpiresAt": "2026-03-15T13:05:32.616Z",
+      "scope": "read write",
+      "clientId": "5f0ffcd92acfbbf6b17da66dccec4b62",
+      "username": "admin"
+    },
+    {
+      "accessToken": "dae809a6e8e5e024ab60fdb59e288a2cd002e8c26cd67ac20e0203f59b82581b",
+      "accessTokenExpiresAt": "2026-03-07T07:33:31.694Z",
+      "refreshToken": "2e5d7bf92ce49bf33086e8a1b281bbaf39033471afb2a4b57492a62dc6d12eec",
+      "refreshTokenExpiresAt": "2026-03-21T06:33:31.694Z",
+      "scope": "read write",
+      "clientId": "9bc1f3b835ae060deaf57d11680c3a31",
+      "username": "admin"
+    },
+    {
+      "accessToken": "5f6ab614aae777a272e49bf21f0af5c3fe0c0d2023a0fea32035e1aa29c1fded",
+      "accessTokenExpiresAt": "2026-03-07T14:08:33.408Z",
+      "refreshToken": "c44565de6723346a509fdf22a08d81d77beeb88fd7a6030cbc89a143cdc76b2e",
+      "refreshTokenExpiresAt": "2026-03-21T13:08:33.408Z",
+      "scope": "read write",
+      "clientId": "b88ff151441561e7ad202ad9cd835cda",
+      "username": "admin"
+    },
+    {
+      "accessToken": "8a429efd57efe4dac5ba09b7bc6d622f2efac24798dd95ad16b2f777447b6cab",
+      "accessTokenExpiresAt": "2026-03-08T07:08:10.367Z",
+      "refreshToken": "6d06cd686490a7153c668ccdbb26518c8965a85a2eb48ca050c553bc7275aa82",
+      "refreshTokenExpiresAt": "2026-03-22T06:08:10.367Z",
+      "scope": "read write",
+      "clientId": "d8ff2503fbef7239fe16fc73c9f6f917",
+      "username": "admin"
+    },
+    {
+      "accessToken": "d64c86701fbcf79e9a6c16ec98e218e24a3fa5761d9fa9f8e299ca0fb41ac77b",
+      "accessTokenExpiresAt": "2026-03-08T07:28:50.756Z",
+      "refreshToken": "e9a738465cede226f392515ab4a6a9d63031b959c90532145570b0fd8a098a7f",
+      "refreshTokenExpiresAt": "2026-03-22T06:28:50.756Z",
+      "scope": "read write",
+      "clientId": "6e89dfed07456bec1015a8f759aac4e0",
+      "username": "admin"
+    },
+    {
+      "accessToken": "b52a5ddbaef766db4b24f4631c8e77441df28664a0181974539ac3b724378c5b",
+      "accessTokenExpiresAt": "2026-03-08T07:34:34.571Z",
+      "refreshToken": "cc22eb69f5cc736dc3bed883fba9868577540c8ae0332f1e6668dee31b22bbc7",
+      "refreshTokenExpiresAt": "2026-03-22T06:34:34.571Z",
+      "scope": "read write",
+      "clientId": "210b3c0032fb7fd826790b4cd1934d09",
+      "username": "admin"
+    },
+    {
+      "accessToken": "75a479f8ab24f81d5c4dd846be30d3ba049b5ab2a27071bc4fdcb87ce9db8add",
+      "accessTokenExpiresAt": "2026-03-09T02:21:45.406Z",
+      "refreshToken": "37ecbe2b4439c6abd527b71666aef08d639a1d5a5befd661078b36e38cb649f7",
+      "refreshTokenExpiresAt": "2026-03-23T01:21:45.406Z",
+      "scope": "read write",
+      "clientId": "a18075fdd1bf0ef3a26709c58bbf7f42",
+      "username": "admin"
+    },
+    {
+      "accessToken": "65756301855113811be5821f2b56e8e1325973de26e4cdd7998d30555620d094",
+      "accessTokenExpiresAt": "2026-03-09T12:59:05.332Z",
+      "refreshToken": "08fe2f1a5e4e462be98fcea90be12278bbb98098b1277dbee6bde9e90a96fac5",
+      "refreshTokenExpiresAt": "2026-03-23T11:59:05.332Z",
+      "scope": "read write",
+      "clientId": "88a85e948434c975e3eebb1c2553f6e3",
+      "username": "admin"
+    }
+  ]
 }
